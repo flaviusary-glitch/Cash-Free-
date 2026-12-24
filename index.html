@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#20234b">
+<meta name="description" content="PlayPoint – kleine Spiele, Punkte und tägliche Herausforderungen.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>PlayPoint</title>
+<style>
+:root{--bg:#11142e;--panel:#20254d;--panel2:#2b3265;--text:#f7f7ff;--muted:#b9bfdf;--gold:#ffd76a;--accent:#8d82ff;--green:#69d7ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#30366c 0,#151936 42%,#0e1128 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{max-width:760px;margin:auto;padding:20px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:900;letter-spacing:-.7px}.brand span{color:var(--gold)}
+select,button{font:inherit}select{background:var(--panel2);color:white;border:1px solid #50588e;border-radius:12px;padding:9px}
+main{max-width:760px;margin:auto;padding:10px 18px 40px}
+.hero{background:linear-gradient(130deg,#5149a8,#272f68 70%);border:1px solid #6d68bd;border-radius:22px;padding:20px;box-shadow:0 12px 35px #080b2480}
+.hero-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.hello{font-size:22px;font-weight:800}.points{color:var(--gold);font-weight:900;font-size:19px;white-space:nowrap}
+.sub{color:#d8daf5;font-size:14px;margin-top:6px}.daily{margin-top:18px;background:#ffffff17;border:1px solid #ffffff2a;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.daily strong{display:block;font-size:15px}.daily small{color:#e0e1fa}
+h2{font-size:19px;margin:25px 0 12px}.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game{background:linear-gradient(145deg,#2c3265,#1e2349);border:1px solid #454d83;border-radius:18px;padding:17px;text-align:left;color:white;cursor:pointer;min-height:125px;transition:.15s}
+.game:active{transform:scale(.98)}.emoji{font-size:30px;display:block;margin-bottom:8px}.game b{font-size:16px}.game small{display:block;color:var(--muted);margin-top:5px}
+.card{background:#1d2248;border:1px solid #3c4479;border-radius:18px;padding:16px;margin-top:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted);font-size:13px}
+.primary,.secondary{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:var(--gold);color:#25213f}.secondary{background:#424a85;color:white}
+.back{background:none;color:#dfe1ff;border:0;padding:8px 0;cursor:pointer;font-weight:700}
+.screen{display:none}.screen.active{display:block}
+.question{font-size:20px;font-weight:800;margin:18px 0}.answers{display:grid;gap:9px}.answers button{background:#30376d;color:white;border:1px solid #535c9b;padding:13px;border-radius:12px;text-align:left;cursor:pointer}
+.answers button:disabled{opacity:.75}.feedback{min-height:24px;color:var(--gold);font-weight:700;margin:12px 0}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}.tile{aspect-ratio:1;border:1px solid #555e9b;background:#30376d;border-radius:12px;font-size:26px;cursor:pointer;color:white}
+.big-number{font-size:52px;font-weight:900;text-align:center;padding:25px 0;color:var(--gold)}
+.tap-area{width:100%;min-height:160px;border-radius:18px;border:1px solid #5964a3;background:#30376d;color:white;font-size:22px;font-weight:900;cursor:pointer}
+footer{text-align:center;color:#8f96c2;font-size:12px;padding:22px 10px}
+.leader li{padding:9px 0;border-bottom:1px solid #343b6c}.leader li:last-child{border:0}
+@media(min-width:600px){.games{grid-template-columns:repeat(4,1fr)}.game{min-height:145px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🎮 Play<span>Point</span></div><select id="language" aria-label="Language"><option value="de">Deutsch</option><option value="ro">Română</option><option value="en">English</option></select></header>
+<main>
+<section id="home" class="screen active">
+ <div class="hero">
+  <div class="hero-top"><div><div class="hello" data-i18n="hello">Hallo, Spieler! 👋</div><div class="sub" data-i18n="welcome">Spiele kurz. Sammle Punkte. Steige auf.</div></div><div class="points">⭐ <span id="points">0</span></div></div>
+  <div class="daily"><div><strong data-i18n="daily">Tägliche Herausforderung</strong><small data-i18n="dailyDesc">Spiele ein Quiz und sammle Bonuspunkte.</small></div><button class="primary" id="dailyBtn" data-i18n="play">Spielen</button></div>
+ </div>
+ <h2 data-i18n="choose">Wähle ein Spiel</h2>
+ <div class="games">
+  <button class="game" data-game="quiz"><span class="emoji">🧠</span><b data-i18n="quiz">Quiz</b><small data-i18n="quizDesc">Wissen testen</small></button>
+  <button class="game" data-game="memory"><span class="emoji">🃏</span><b data-i18n="memory">Memory</b><small data-i18n="memoryDesc">Paare finden</small></button>
+  <button class="game" data-game="reaction"><span class="emoji">⚡</span><b data-i18n="reaction">Reaktion</b><small data-i18n="reactionDesc">Schnell tippen</small></button>
+  <button class="game" data-game="number"><span class="emoji">🔢</span><b data-i18n="number">Zahlenrätsel</b><small data-i18n="numberDesc">Zahl erraten</small></button>
+ </div>
+ <div class="card">
+  <div class="row"><strong data-i18n="ranking">🏆 Wochen-Rangliste</strong><span class="muted" data-i18n="demo">Lokale Demo</span></div>
+  <ol class="leader" id="leader"><li>🥇 You <b>0</b></li><li>🥈 Alex <b>120</b></li><li>🥉 Mia <b>95</b></li></ol>
+  <p class="muted" data-i18n="rankingNote">In dieser ersten Version werden Punkte nur auf diesem Gerät gespeichert. Online-Ranglisten kommen später.</p>
+ </div>
+</section>
+<section id="gameScreen" class="screen">
+ <button class="back" id="back">← <span data-i18n="back">Zurück</span></button>
+ <h2 id="gameTitle"></h2>
+ <div id="gameContent" class="card"></div>
+</section>
+</main>
+<footer>PlayPoint · <span data-i18n="footer">Punkte sind virtuell und haben keinen Geldwert.</span></footer>
+<script>
+const translations={
+de:{hello:"Hallo, Spieler! 👋",welcome:"Spiele kurz. Sammle Punkte. Steige auf.",daily:"Tägliche Herausforderung",dailyDesc:"Spiele ein Quiz und sammle Bonuspunkte.",play:"Spielen",choose:"Wähle ein Spiel",quiz:"Quiz",quizDesc:"Wissen testen",memory:"Memory",memoryDesc:"Paare finden",reaction:"Reaktion",reactionDesc:"Schnell tippen",number:"Zahlenrätsel",numberDesc:"Zahl erraten",ranking:"🏆 Wochen-Rangliste",demo:"Lokale Demo",rankingNote:"In dieser ersten Version werden Punkte nur auf diesem Gerät gespeichert. Online-Ranglisten kommen später.",back:"Zurück",footer:"Punkte sind virtuell und haben keinen Geldwert.",start:"Starten",next:"Weiter",correct:"Richtig! +10 Punkte",wrong:"Leider falsch. Versuch es noch einmal!",finished:"Geschafft!",earned:"Du hast {n} Punkte erhalten.",again:"Nochmal spielen",question:"Frage",of:"von",find:"Finde alle Paare",moves:"Versuche",tapWait:"Warte auf GRÜN …",tapNow:"JETZT TIPPEN!",tooSoon:"Zu früh! Tippe auf Start, um es erneut zu versuchen.",yourTime:"Deine Zeit: {n} ms",guess:"Rate eine Zahl zwischen 1 und 10",higher:"Zu niedrig!",lower:"Zu hoch!",won:"Richtig geraten! +20 Punkte",tryAgain:"Noch einmal",dailyDone:"Tagesbonus bereits abgeholt. Komm morgen wieder!",dailyBonus:"Tagesbonus: +10 Punkte"},
+ro:{hello:"Salut, jucătorule! 👋",welcome:"Joacă. Adună puncte. Urcă în clasament.",daily:"Provocarea zilei",dailyDesc:"Joacă un quiz și adună puncte bonus.",play:"Joacă",choose:"Alege un joc",quiz:"Quiz",quizDesc:"Testează-ți cunoștințele",memory:"Memory",memoryDesc:"Găsește perechile",reaction:"Reacție",reactionDesc:"Apasă cât mai repede",number:"Ghicește numărul",numberDesc:"Descoperă numărul",ranking:"🏆 Clasament săptămânal",demo:"Demo local",rankingNote:"În această primă versiune punctele se salvează doar pe acest dispozitiv. Clasamentele online vor veni ulterior.",back:"Înapoi",footer:"Punctele sunt virtuale și nu au valoare în bani.",start:"Începe",next:"Continuă",correct:"Corect! +10 puncte",wrong:"Nu este corect. Mai încearcă!",finished:"Ai reușit!",earned:"Ai primit {n} puncte.",again:"Joacă din nou",question:"Întrebarea",of:"din",find:"Găsește toate perechile",moves:"Încercări",tapWait:"Așteaptă culoarea VERDE …",tapNow:"ACUM APASĂ!",tooSoon:"Prea devreme! Apasă Start pentru a încerca din nou.",yourTime:"Timpul tău: {n} ms",guess:"Ghicește un număr între 1 și 10",higher:"Prea mic!",lower:"Prea mare!",won:"Ai ghicit! +20 puncte",tryAgain:"Mai încearcă",dailyDone:"Bonusul de azi a fost deja revendicat. Revino mâine!",dailyBonus:"Bonus zilnic: +10 puncte"},
+en:{hello:"Hello, player! 👋",welcome:"Play a little. Earn points. Level up.",daily:"Daily challenge",dailyDesc:"Play a quiz and collect bonus points.",play:"Play",choose:"Choose a game",quiz:"Quiz",quizDesc:"Test your knowledge",memory:"Memory",memoryDesc:"Find matching pairs",reaction:"Reaction",reactionDesc:"Tap as fast as you can",number:"Number puzzle",numberDesc:"Guess the number",ranking:"🏆 Weekly leaderboard",demo:"Local demo",rankingNote:"In this first version, points are saved only on this device. Online leaderboards will come later.",back:"Back",footer:"Points are virtual and have no cash value.",start:"Start",next:"Next",correct:"Correct! +10 points",wrong:"Not quite. Try again!",finished:"Well done!",earned:"You earned {n} points.",again:"Play again",question:"Question",of:"of",find:"Find all matching pairs",moves:"Moves",tapWait:"Wait for GREEN …",tapNow:"TAP NOW!",tooSoon:"Too soon! Press Start to try again.",yourTime:"Your time: {n} ms",guess:"Guess a number between 1 and 10",higher:"Too low!",lower:"Too high!",won:"You guessed it! +20 points",tryAgain:"Try again",dailyDone:"Daily bonus already claimed. Come back tomorrow!",dailyBonus:"Daily bonus: +10 points"}
+};
+let lang=localStorage.getItem("pp_lang")||"de",points=Number(localStorage.getItem("pp_points")||0),dailyDate=localStorage.getItem("pp_daily")||"";
+const $=id=>document.getElementById(id), t=(key,vars={})=>{let s=translations[lang][key]||translations.de[key]||key;return s.replace(/\{(\w+)\}/g,(_,k)=>vars[k]??"")};
+function renderText(){document.documentElement.lang=lang;$("language").value=lang;document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));$("points").textContent=points;renderLeader()}
+function addPoints(n){points+=n;localStorage.setItem("pp_points",points);$("points").textContent=points;renderLeader()}
+function renderLeader(){$("leader").innerHTML=`<li>🥇 You <b>${points}</b></li><li>🥈 Alex <b>120</b></li><li>🥉 Mia <b>95</b></li>`}
+function showGame(title,html){$("home").classList.remove("active");$("gameScreen").classList.add("active");$("gameTitle").textContent=title;$("gameContent").innerHTML=html}
+function home(){$("gameScreen").classList.remove("active");$("home").classList.add("active")}
+$("language").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("pp_lang",lang);renderText()});
+$("back").onclick=home;
+document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>launch(b.dataset.game));
+$("dailyBtn").onclick=()=>{let today=new Date().toISOString().slice(0,10);if(dailyDate===today){alert(t("dailyDone"));return}dailyDate=today;localStorage.setItem("pp_daily",today);addPoints(10);alert(t("dailyBonus"))};
+const quizzes={
+de:[["Wie viele Kontinente gibt es?",["5","6","7"],2],["Welche Farbe entsteht aus Blau und Gelb?",["Grün","Rot","Lila"],0],["Wie viele Minuten hat eine Stunde?",["_helper","60","100"],1]],
+ro:[["Câte continente există?",["5","6","7"],2],["Ce culoare obții din albastru și galben?",["Verde","Roșu","Mov"],0],["Câte minute are o oră?",["30","60","100"],1]],
+en:[["How many continents are there?",["5","6","7"],2],["Which color do blue and yellow make?",["Green","Red","Purple"],0],["How many minutes are in an hour?",["30","60","100"],1]]
+};
+function launch(type){
+ if(type==="quiz")quizGame();if(type==="memory")memoryGame();if(type==="reaction")reactionGame();if(type==="number")numberGame();
+}
+function quizGame(){let q=quizzes[lang],i=0,score=0;function draw(){let item=q[i];showGame(t("quiz"),`<div class="muted">${t("question")} ${i+1} ${t("of")} ${q.length}</div><div class="question">${item[0]}</div><div class="answers">${item[1].map((a,j)=>`<button data-a="${j}">${a}</button>`).join("")}</div><div class="feedback" id="fb"></div><button class="primary" id="next" hidden>${i===q.length-1?t("finished"):t("next")}</button>`);document.querySelectorAll("[data-a]").forEach(btn=>btn.onclick=()=>{document.querySelectorAll("[data-a]").forEach(x=>x.disabled=true);let ok=Number(btn.dataset.a)===item[2];if(ok)score+=10;$("fb").textContent=ok?t("correct"):t("wrong");$("next").hidden=false});$("next").onclick=()=>{i++;if(i<q.length)draw();else{addPoints(score);showGame(t("finished"),`<h3>${t("earned",{n:score})}</h3><button class="primary" id="again">${t("again")}</button>`);$("again").onclick=quizGame}}}draw()}
+function memoryGame(){let icons=["🍎","🚀","🐱","⚽","🌟","🍀","🎈","🐼"],deck=[...icons,...icons].sort(()=>Math.random()-.5),open=[],matched=[],moves=0;function draw(){showGame(t("memory"),`<p class="muted">${t("find")}</p><div class="muted">${t("moves")}: ${moves}</div><div class="memory-grid">${deck.map((x,i)=>`<button class="tile" data-i="${i}">${matched.includes(i)||open.includes(i)?x:"?"}</button>`).join("")}</div><div class="feedback" id="fb"></div>`);document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>flip(Number(b.dataset.i)))}function flip(i){if(open.includes(i)||matched.includes(i)||open.length===2)return;open.push(i);draw();if(open.length===2){moves++;if(deck[open[0]]===deck[open[1]]){matched.push(...open);open=[];if(matched.length===deck.length){let earned=Math.max(10,50-moves);addPoints(earned);$("fb").textContent=t("earned",{n:earned})}else draw()}else setTimeout(()=>{open=[];draw()},700)}}draw()}
+function reactionGame(){let state="idle",start=0,timer;showGame(t("reaction"),`<p class="muted">${t("tapWait")}</p><button class="tap-area" id="tap">${t("start")}</button><div class="feedback" id="fb"></div>`);$("tap").onclick=()=>{if(state==="idle"){state="wait";$("tap").textContent=t("tapWait");$("tap").style.background="#7b315c";timer=setTimeout(()=>{state="go";start=performance.now();$("tap").textContent=t("tapNow");$("tap").style.background="#167e65"},1200+Math.random()*2200)}else if(state==="wait"){clearTimeout(timer);state="idle";$("fb").textContent=t("tooSoon");$("tap").textContent=t("start");$("tap").style.background="#30376d"}else if(state==="go"){let ms=Math.round(performance.now()-start),earned=ms<300?30:ms<450?20:10;state="idle";addPoints(earned);$("fb").textContent=t("yourTime",{n:ms})+" · +"+earned;$("tap").textContent=t("start");$("tap").style.background="#30376d"}}}
+function numberGame(){let answer=1+Math.floor(Math.random()*10),tries=0;showGame(t("number"),`<p class="muted">${t("guess")}</p><div class="row"><input id="guess" type="number" min="1" max="10" value="5" style="width:100%;padding:13px;border-radius:12px;border:1px solid #5964a3;background:#30376d;color:white;font-size:20px"><button class="primary" id="check">${t("tryAgain")}</button></div><div class="feedback" id="fb"></div>`);$("check").onclick=()=>{let n=Number($("guess").value);tries++;if(n===answer){addPoints(20);$("fb").textContent=t("won")}else $("fb").textContent=n<answer?t("higher"):t("lower")}}
+renderText();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
